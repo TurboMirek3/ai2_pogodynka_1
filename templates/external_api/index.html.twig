@@ -1,0 +1,48 @@
+{# templates/external_api/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}External API – OpenMeteo{% endblock %}
+
+{% block body %}
+    <h1>Prognoza z Open-Meteo</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.latitude) }}
+        {{ form_row(form.longitude) }}
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+
+    {% if error %}
+        <div class="alert alert-danger mt-3">
+            Błąd podczas pobierania danych: {{ error }}
+        </div>
+    {% endif %}
+
+    {% if forecast %}
+        <hr>
+        <h2>Wyniki</h2>
+
+        {# Prosta prezentacja daily #}
+        {% set daily = forecast.daily %}
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Temp max [°C]</th>
+                    <th>Temp min [°C]</th>
+                    <th>Opad [mm]</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in 0..(daily.time|length - 1) %}
+                    <tr>
+                        <td>{{ daily.time[i] }}</td>
+                        <td>{{ daily.temperature_2m_max[i] }}</td>
+                        <td>{{ daily.temperature_2m_min[i] }}</td>
+                        <td>{{ daily.precipitation_sum[i] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

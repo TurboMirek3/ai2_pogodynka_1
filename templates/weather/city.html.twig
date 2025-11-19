@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{# @var location \App\Entity\Location #}
+{# @var measurements \App\Entity\Measurementt[] #}
+
+{% block title %}Weather in {{ location.city }}, {{ location.country }}{% endblock %}
+
+{% block body %}
+<main>
+  <h1>Weather in {{ location.city }}, {{ location.country }}</h1>
+  <ul>
+    {% for m in measurements|default([]) %}
+      <li>
+        {% if m.date is defined and m.date %}{{ m.date|date('d.m.Y') }}: {% endif %}
+        {{ m.celsius ?? m.temperature }}&deg;C
+      </li>
+    {% else %}
+      <li>No data available.</li>
+    {% endfor %}
+  </ul>
+  {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+    {{ form_widget(form) }}
+    <button class="btn btn-primary">Save</button>
+{{ form_end(form) }}
+</main>
+{% endblock %}

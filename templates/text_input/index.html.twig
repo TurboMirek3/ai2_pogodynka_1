@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Text input{% endblock %}
+
+{% block body %}
+    <h1>Formularz tekstowy</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.text) }}
+        <button class="btn btn-primary">Wyślij</button>
+    {{ form_end(form) }}
+
+    {% if text is not null %}
+        <h2>Tekst z escapowaniem</h2>
+        <p>{{ text }}</p>
+
+        <h2>Tekst bez escapowania</h2>
+        <p>{{ text|raw }}</p>
+    {% endif %}
+{% endblock %}

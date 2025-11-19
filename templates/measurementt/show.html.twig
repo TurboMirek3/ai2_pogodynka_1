@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Measurementt{% endblock %}
+
+{% block body %}
+    <h1>Measurementt</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ measurementt.id }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ measurementt.date ? measurementt.date|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Celsius</th>
+                <td>{{ measurementt.celsius }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_measurementt_index') }}">back to list</a>
+
+    <a href="{{ path('app_measurementt_edit', {'id': measurementt.id}) }}">edit</a>
+
+    {{ include('measurementt/_delete_form.html.twig') }}
+{% endblock %}
